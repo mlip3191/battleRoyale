@@ -10,7 +10,7 @@ MBAX 6418 AI Business Solutions — final project, **Group A**: Mike Lippert (PM
 
 - **Type a matchup** in plain English, with counts, sizes and a place. If a fighter is vague ("a bear"), the app asks one question.
 - **A safety gate** turns away real people, named characters, real-world events and anything that isn't PG, before any research.
-- **Research** builds a stat sheet for each fighter: 16 hand-checked sheets, 12 mythical creature types, and other animals and objects looked up on Wikipedia at battle time. A model may copy a number only together with its exact quote, and code checks the quote; anything else is a labeled estimate.
+- **Research** builds a stat sheet for each fighter: 16 hand-checked sheets, 12 mythical creature types, and, in live mode, other real animals and legends looked up on Wikipedia at battle time. A model may copy a number only together with its exact quote, and code checks the quote; any stat it can't source, and any unlisted object or machine, gets a labeled estimate.
 - **A seeded simulation in code** runs 1,000 fights, then works out the fair fight (how many of the underdog make it 50/50) and the next challenger.
 - **The broadcast:** an announcer script that must pass a number guard, read in a synthetic voice over an animated replay, then a Results page where every stat links to its source.
 
@@ -54,7 +54,7 @@ Changed from the proposal, on purpose ([Decisions](docs/DECISIONS.md#changes-fro
 
 ## For the instructor
 
-The app runs on Windows or Mac, with no Docker. It uses only the course-provided endpoints and public data from Wikipedia, Wikidata and Hugging Face (the team's trait table, read by `npm run ingest`), so no extra API keys are needed.
+The app runs on Windows or Mac, with no Docker. It uses only the course-provided endpoints and public data from Wikipedia, Wikidata and Hugging Face (the team's trait table, read by `npm run ingest`, which falls back to that table's two public source files), so no extra API keys are needed.
 
 1. Install Node 26 and uv ([how](docs/user-guide.md#step-1-install-node-26-uv-and-git)). Git is needed only if you clone the repo instead of using the ZIP.
 2. Unzip the repo and open a terminal in the unzipped folder: the one with `package.json` in it (our release ZIP unzips to `battleRoyale-v1.0.1`; GitHub's Download ZIP unzips to `battleRoyale-main`).
