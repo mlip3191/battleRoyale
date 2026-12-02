@@ -73,7 +73,7 @@ cd battleRoyale
 
 ### Step 3: Connect the course AI endpoints (optional)
 
-The app uses AI models provided by the course. Skip this step to try the app in **mock mode**: it runs with built-in sample data and needs no endpoints or key. The fights are still real simulations, but the fighters' stats, pictures and commentary are stand-ins.
+The app uses AI models provided by the course. Skip this step to try the app in **mock mode**: it runs with built-in sample data and needs no endpoints or key. The fights are still real simulations, and the 16 hand-checked fighters keep their real stats; other fighters' stats, and the pictures and commentary, are stand-ins.
 
 To use the real AI endpoints, run:
 
@@ -146,7 +146,7 @@ Good examples:
 
 Counts can be numbers or words ("a dozen house cats"), up to 10,000 per side. Size phrases like "horse-sized duck" work too: the app scales the duck up using both animals' real weights.
 
-**Fighters that work best today:** the app has hand-checked stat sheets for 16 fighters: African elephant, African lion, bald eagle, bulldozer, duck, gorilla, gray wolf, great white shark, grizzly bear, honey badger, horse, house cat, king cobra, main battle tank, Roman legionary, and saltwater crocodile. Any other fighter still gets a battle, but its stats are estimates, not looked up. An animal that isn't on the list fights back, but on generic estimated stats, so treat its result as a rough guess (a polar bear counts as about one gray wolf). A name the app can't place, or one it isn't allowed to use, is called off with a friendly message instead.
+**Fighters that work best today:** the app has hand-checked stat sheets for 16 fighters: African elephant, African lion, bald eagle, bulldozer, duck, gorilla, gray wolf, great white shark, grizzly bear, honey badger, horse, house cat, king cobra, main battle tank, Roman legionary, and saltwater crocodile. Any other fighter still gets a battle. With the course endpoints connected, an animal that isn't on the list is looked up on Wikipedia as the fight starts: a stat that's found shows its source, and anything not found is a labeled estimate. If the research is still running when the fight starts, the Results page says so and offers a rematch on the sourced stats. In mock mode, and for objects and machines that aren't on the list, the stats are generic estimates, so treat that result as a rough guess (a polar bear counts as about one gray wolf). A name the app can't place, or one it isn't allowed to use, is called off with a friendly message instead.
 
 ![The matchup "a bear vs 6 wolves in a forest" typed into the box](images/user-guide/06-typed.png)
 

@@ -152,6 +152,21 @@ Dates are Mountain Time. MS-2 (Nov 17), MS-3 (Nov 20) and MS-4 (Nov 22) have no 
   - **Schedule:** the third usability session ran on Mon Nov 23, a day after the planned deadline (three sessions, the minimum). The Windows fresh-clone check was run by Felipe on Nov 20. Mike's Mac re-run on Nov 24 (#595) found that setup failed from a ZIP copy, fixed in #600, #605 and #632.
 - **Screenshots (Nov 25, mocks, `main` at 8acc9ec, the showcase battle "a grizzly bear vs 4 gray wolves in a forest"):** [the home page](media/v1-home.jpg), [the fight with health bars and replay speeds](media/v1-fight.jpg), [the verdict](media/v1-verdict.jpg), [the top of the Results page](media/v1-results.jpg) and [the cited tale of the tape](media/v1-tale-of-the-tape.jpg).
 
+### v1.0.1 (Tue Dec 1)
+
+Dates are Mountain Time. A patch release on top of `v1.0`: one change that finishes a known limit, docs fixes, and the checks run after `v1.0` was tagged.
+
+- **Changes since `v1.0`:**
+  - When a new animal's research is still running at the end of the battle's 20 s wait, the research note says its stats are estimates, and the Results page offers a Rematch that uses the sourced stats once they're cached. Every way the background research can give up now logs why (#657, part of #622).
+  - The user guide lists 16 hand-checked fighters, with the great white shark (#656), and ARCHITECTURE §10 says the verdict waits for the announcer's closing lines (#658, closing #644).
+  - The README says what the app does and what changed from the proposal, links the evaluation, benchmark results, usability findings and this log, and corrects the ZIP folder name, the mock-mode description and the public data sources. The user guide now says the same: in mock mode the hand-checked fighters keep their real stats, and in live mode an unlisted animal is looked up on Wikipedia.
+- **Checked on `v1.0` (Nov 26–27):**
+  - The exported ZIP set up and started on a Mac in mock mode, and four battles played start to finish in headless Chrome: a great white shark vs an African lion (on the shoreline, with the shark's 1,900 kg hand-checked sheet), a grizzly bear vs 6 gray wolves, a rock vs a sword (a no contest with calm commentary) and the showcase grizzly bear vs 4 gray wolves. No console errors or failed requests.
+  - Safari 26.6.2 on a Mac, by ear, with the showcase crowd fight's recorded voice: the opening line plays whole, the closing line finishes before the verdict, and sound switched on while paused or at 5×/10× needs no second click (#644).
+- **Live test (Nov 27, `main` at 33daa15):** six live battles through the UI. 17 of 18 announcer scripts were written by the model; one play-by-play fell back to the template once, and two live re-writes of it passed. Every weapon the announcer named was on that fighter's sheet. The research-still-running card and Rematch worked: the rematch used the wombat's sourced 35 kg instead of the 50 kg estimate. One intake call timed out and showed the "try again" message, and a retry worked. Findings filed: #661 (an outro read out the fact list's "no single factor decided it"), #662 (an unlisted sword sized like a person, 50 kg) and #663 (log why a script fell back).
+- **Instructor:** added as a collaborator on Nov 27.
+- **Still open when this was written (`main` at 33daa15):** #664 (review fixes for #657); the drafts #643, #648 and #649 (extraction accuracy, #522), #559 (image prompts for D-69 fighters, #529) and #284 (loadouts, post-MVP); #659 and #660 (the rest of #622); the seed sheets still to build (#652–#655); the live-test findings #661–#663; and #349 (check the critical-files workflow after Dec 2).
+
 ## G06 traceability checker and the Hermes comparison (D-02)
 
 - **Not done as planned.** D-02 says G06 is the one task built with the course's Hermes Agent, with Mike pairing, as a comparison with Claude Code. On Nov 16 Gunnar chose to build it with Claude Code instead, so F07's traceability column wasn't held up (code complete is Nov 25). The PR for #40 asks Mike whether to keep D-02 by running the same G06 prompt through Hermes for the comparison alone, or to record the change as a decision.
