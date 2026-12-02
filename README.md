@@ -4,7 +4,7 @@
 
 MBAX 6418 AI Business Solutions — final project, **Group A**: Mike Lippert (PM), Adam Fondale, Gunnar O'Connor, Felipe Cervino, Dillon Smart.
 
-> **Status:** feature freeze Nov 22, 2026 · code complete Nov 25, 2026, tagged `v1.0` · `v1.0.1` (Nov 29) adds a rematch offer when a new animal's research is still running, plus docs fixes. Every task and bug is an issue on the [project board](https://github.com/users/mlip3191/projects/2).
+> **Status:** feature freeze Nov 22, 2026 · code complete Nov 25, 2026, tagged `v1.0` · `v1.0.1` (Dec 1) adds a rematch offer when a new animal's research is still running, plus docs fixes. Every task and bug is an issue on the [project board](https://github.com/users/mlip3191/projects/2).
 
 ## What it does
 

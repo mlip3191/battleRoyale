@@ -152,7 +152,7 @@ Dates are Mountain Time. MS-2 (Nov 17), MS-3 (Nov 20) and MS-4 (Nov 22) have no 
   - **Schedule:** the third usability session ran on Mon Nov 23, a day after the planned deadline (three sessions, the minimum). The Windows fresh-clone check was run by Felipe on Nov 20. Mike's Mac re-run on Nov 24 (#595) found that setup failed from a ZIP copy, fixed in #600, #605 and #632.
 - **Screenshots (Nov 25, mocks, `main` at 8acc9ec, the showcase battle "a grizzly bear vs 4 gray wolves in a forest"):** [the home page](media/v1-home.jpg), [the fight with health bars and replay speeds](media/v1-fight.jpg), [the verdict](media/v1-verdict.jpg), [the top of the Results page](media/v1-results.jpg) and [the cited tale of the tape](media/v1-tale-of-the-tape.jpg).
 
-### v1.0.1 (Sun Nov 29)
+### v1.0.1 (Tue Dec 1)
 
 Dates are Mountain Time. A patch release on top of `v1.0`: one change that finishes a known limit, docs fixes, and the checks run after `v1.0` was tagged.
 
