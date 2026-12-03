@@ -35,8 +35,8 @@ Node runs the web page, uv runs the Python back end (it installs the right Pytho
 
 | | Windows | Mac |
 |---|---|---|
-| **Node 26** | Download the installer from [nodejs.org](https://nodejs.org) and click through it. On the "Tools for Native Modules" screen, leave the box **unchecked**. | Download the installer from [nodejs.org](https://nodejs.org), or `brew install fnm` then `fnm install 26` |
-| **uv** | `winget install astral-sh.uv` | `brew install uv` |
+| **Node 26** | Download the installer from [nodejs.org](https://nodejs.org) and click through it. On the "Tools for Native Modules" screen, leave the box **unchecked**. | Download the installer from [nodejs.org](https://nodejs.org) and click through it. |
+| **uv** | `winget install astral-sh.uv` | `brew install uv`, or without Homebrew: `curl -LsSf https://astral.sh/uv/install.sh \| sh` |
 | **Git** | `winget install Git.Git` | `xcode-select --install` (or `brew install git`) |
 
 **Close the terminal and open a new one** so it finds the new programs. Then check them:
@@ -73,7 +73,7 @@ cd battleRoyale
 
 ### Step 3: Connect the course AI endpoints (optional)
 
-The app uses AI models provided by the course. Skip this step to try the app in **mock mode**: it runs with built-in sample data and needs no endpoints or key. The fights are still real simulations, and the 16 hand-checked fighters keep their real stats; other fighters' stats, and the pictures and commentary, are stand-ins.
+The app uses AI models provided by the course. Skip this step to try the app in **mock mode**: it runs with built-in sample data and needs no endpoints or key. The fights are still real simulations: the 16 hand-checked fighters keep their real stats, and the 12 mythical creature types their modeled ones. Mock mode can't research anything, though: other fighters on the app's list fight on generic estimates for their kind, and a fighter that isn't on the list, such as a tiger or a sword, becomes a stand-in that can't fight back. The pictures and commentary are samples.
 
 To use the real AI endpoints, run:
 
@@ -146,7 +146,7 @@ Good examples:
 
 Counts can be numbers or words ("a dozen house cats"), up to 10,000 per side. Size phrases like "horse-sized duck" work too: the app scales the duck up using both animals' real weights.
 
-**Fighters that work best today:** the app has hand-checked stat sheets for 16 fighters: African elephant, African lion, bald eagle, bulldozer, duck, gorilla, gray wolf, great white shark, grizzly bear, honey badger, horse, house cat, king cobra, main battle tank, Roman legionary, and saltwater crocodile. Any other fighter still gets a battle. With the course endpoints connected, an animal that isn't on the list is looked up on Wikipedia as the fight starts: a stat that's found shows its source, and anything not found is a labeled estimate. If the research is still running when the fight starts, the Results page says so and offers a rematch on the sourced stats. In mock mode, and for objects and machines that aren't on the list, the stats are generic estimates, so treat that result as a rough guess (a polar bear counts as about one gray wolf). A name the app can't place, or one it isn't allowed to use, is called off with a friendly message instead.
+**Fighters that work best today:** the app has hand-checked stat sheets for 16 fighters: African elephant, African lion, bald eagle, bulldozer, duck, gorilla, gray wolf, great white shark, grizzly bear, honey badger, horse, house cat, king cobra, main battle tank, Roman legionary, and saltwater crocodile. Any other fighter still gets a battle. With the course endpoints connected, an animal that isn't on the list is looked up on Wikipedia as the fight starts: a stat that's found shows its source, and anything not found is a labeled estimate. If the research is still running when the fight starts, the Results page says so and offers a rematch on the sourced stats. An object or machine that isn't on the list fights on generic estimates for its kind, so treat that result as a rough guess. In mock mode nothing is looked up: the app's other fighters fight on generic estimates (a hippopotamus weighs like a 50 kg mammal), and a fighter that isn't on the list becomes a stand-in that can't fight back (a tiger loses to a gorilla every time). A name the app can't place, or one it isn't allowed to use, is called off with a friendly message instead.
 
 ![The matchup "a bear vs 6 wolves in a forest" typed into the box](images/user-guide/06-typed.png)
 
@@ -233,7 +233,7 @@ The app politely turns some requests away, and tells you why:
 | **More than 10,000 on a side, or fractions** | It keeps the simulation fast and the fighters whole. | It lowers the count to 10,000 and says so on tonight's card, or asks how many whole fighters you meant. |
 | **A group with no number, an odd number** ("a swarm of bees", "1e3 ants", "-3 lions") | The simulation needs a whole, positive count. | It reads the count for you and says so on tonight's card: a swarm or colony is 1,000, a school 100, a flock 30, a herd or troop 20, a pod or gaggle 10, a pack or pride 6; "1e3" is 1,000; "-3" is 3. A number you type always wins: "a pack of 12 wolves" and "a pack of about 12 wolves" are both 12 wolves. Two numbers are multiplied: "2 packs of 5 wolves" is 10 wolves, and the card says so. |
 
-**What does work:** animals, historical fighter types (a Roman legionary, a medieval knight), military units (US Navy SEALs, who fight with a rifle), objects and weapons (a toaster, a sword, a grenade), plants, vehicles and machines (a bulldozer, a tank), gods of mythology (Zeus), and mythical creature types (a dragon, a griffin). Fighters off our list fight on labeled estimates. A mythical creature is modeled on the real animals its legends compare it to, and every one of its stats is tagged as an assumption.
+**What does work:** animals, historical fighter types (a Roman legionary, a medieval knight), military units (US Navy SEALs, who fight with a rifle), objects and weapons (a toaster, a sword, a grenade), plants, vehicles and machines (a bulldozer, a tank), gods of mythology (Zeus), and mythical creature types (a dragon, a griffin). Fighters off our list fight on researched stats and labeled estimates when the course endpoints are connected (in mock mode, see [step 3](#step-3-connect-the-course-ai-endpoints-optional)). A mythical creature is modeled on the real animals its legends compare it to, and every one of its stats is tagged as an assumption.
 
 The show is PG: knockouts and retreats, no blood or gore.
 

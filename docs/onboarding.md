@@ -20,7 +20,7 @@ Install each one, then **open a new terminal** and run its check. Windows: use P
 | Claude Code | [Install guide](https://docs.claude.com/en/docs/claude-code/setup) (or use the Claude desktop app's Code tab) | same | `claude --version` |
 | VS Code (or any editor) | [code.visualstudio.com](https://code.visualstudio.com) | same | opens |
 | Node 26 | [nodejs.org](https://nodejs.org) LTS installer, or [nvm-windows](https://github.com/coreybutler/nvm-windows) / [fnm](https://github.com/Schniz/fnm) | nodejs.org installer, or `brew install fnm` then `fnm install 26` | `node --version` → `v26.x` |
-| uv (installs Python 3.12 for you) | `winget install astral-sh.uv` | `brew install uv` | `uv --version` |
+| uv (installs Python 3.12 for you) | `winget install astral-sh.uv` | `brew install uv`, or `curl -LsSf https://astral.sh/uv/install.sh \| sh` | `uv --version` |
 | gitleaks (optional secret scanner) | `winget install gitleaks` | `brew install gitleaks` | `gitleaks version` |
 
 On the Node installer's "Tools for Native Modules" screen, leave the box **unchecked**; this project doesn't need those tools.
