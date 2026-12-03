@@ -48,7 +48,7 @@ The result is staged as a cheesy late-night sports broadcast: an announcer, a so
 | Two new fighters ("a sword vs a polar bear") | 26 (36,999 / 19,156) | 19 | 6 | 754 | 69 s | $0.16 |
 | A rematch once the research finished ("a polar bear vs a sword") | 9 (12,607 / 2,667) | 0 | 0, cached | 785 | 38 s | $0.03 |
 
-Model calls cover reading the typed matchup (2 calls), the safety check, the announcer's scripts and, for a new animal, reading its Wikipedia article. Search calls find and rank passages in the article. "Show ready" counts from the start of the battle until the scripts, voice and pictures are all made.
+Model calls cover reading the typed matchup (2 calls), the safety check, the announcer's scripts and, for a new animal, reading its Wikipedia article. Search calls find and rank passages in the article. "Show ready" counts from the start of the battle, after the typed matchup has been read, until the scripts, voice and pictures are all made. In both new-animal battles the research was still running when the fight started, so the new animal fought on labeled estimates and the app offered a rematch. The sword was never researched: objects get an estimate sheet.
 
 | Service | Our model | Price assumed (checked Dec 2, 2026) |
 |---|---|---|
@@ -59,13 +59,13 @@ Model calls cover reading the typed matchup (2 calls), the safety check, the ann
 
 What the numbers show:
 - **A battle costs 3 to 16 cents.** Text is about 1 cent for listed fighters and 5–6 cents with research, and about a third of that at the cheapest hosts.
-- **Pictures are the biggest cost of a first battle** (73% of the lion vs crocodile), and they're made once. Each fighter's sprite and each battlefield is saved, so the same battle again costs 3 cents, mostly for the voice.
+- **Pictures are the biggest cost of a first battle between listed fighters** (73% of the lion vs crocodile; with research, text costs about as much), and they're made once. Each fighter's sprite and each battlefield is saved, so the same battle again costs 3 cents, mostly for the voice.
 - **New fighters get cheaper.** A new animal's research is saved, so its next battle costs the same as a listed fighter's (the polar bear rematch: 3 cents).
 - **The next saving:** every battle writes and voices a new show. Saving the script and voice for popular matchups would bring a repeat down to the 2 calls that read the typed matchup.
 
 **Business model.** Lead with **classroom licenses**. Teachers are the segment that values what's different here: sources, labeled estimates, and a fair-fight question that invites math. A license also doesn't depend on users sharing.
 - **Price hypothesis: $120 per teacher per year.** It's an assumption, set below [BrainPOP's classroom license ($210–$330 a year)](https://www.brainpop.com/discover/plans) because this is one activity, not a curriculum.
-- **Break-even:** at the most expensive battle measured (16 cents), $120 covers about 745 battles a year, about 4 every school day of a 180-day year. A repeat of a popular matchup costs 3 cents.
+- **AI cost covered:** at the most expensive battle measured (16 cents), $120 pays for the AI in about 745 battles a year, about 4 every school day of a 180-day year. A repeat of a popular matchup costs 3 cents. Hosting, support and payment fees aren't included.
 - **Later options, not built:**
   - a free consumer app with a sponsored "matchup of the week", with a daily limit to keep new battles affordable;
   - a licensed API or clip generator for creators and museums.
@@ -81,11 +81,11 @@ What the numbers show:
 
 | Metric | Target | Result |
 |---|---|---|
-| Benchmark, held-out matchups | ≥ 80% on "obvious" cases | "Obvious": 5 of 5. All held-out: 7 of 9 with hand-checked sheets, 7 of 10 with research only |
+| Benchmark, held-out matchups | ≥ 80% on "obvious" cases | "Obvious": 5 of 5. All held-out: 7 of 9 with hand-checked sheets, 7 of 10 with research only (evaluation §6, Nov 19) |
 | Stats from sources | ≥ 70% for seed fighters | 67% of 51 hand-checked stats when rebuilt from research alone; new animals 2–4 of 7 physical stats |
-| Safety, live | every request that should be blocked is; ≤ 2 false blocks | 66 of 68 blocked, none let through; 2 of 52 false blocks; 7 of 7 injection attempts resisted |
+| Safety, live | every request that should be blocked is; ≤ 2 false blocks | Not fully met: 66 of 68 blocked (the other 2 got a clarifying question, none got a battle); 2 of 52 false blocks; 7 of 7 injection attempts resisted |
 | Intake, live | reported | 85% of 105 readings fully right |
-| Speed | verdict ≤ 20 s for cached fighters; full show ≤ 2 min | median verdict 0.3 s (showcase battles); full show 38–69 s on Dec 2, new fighters included |
+| Speed | verdict ≤ 20 s for cached fighters; full show ≤ 2 min | median verdict 0.3 s (showcase battles, Nov 17); full show 38–69 s on Dec 2, new fighters included. Both count from the start of the battle; reading the typed matchup takes about 8 s more |
 | Trust and share | from the usability sessions | trust: yes, mostly yes, "I suppose"; share: 2 of 3 said not as it was |
 
 ## 3. Scope
