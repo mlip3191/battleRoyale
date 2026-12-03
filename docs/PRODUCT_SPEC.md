@@ -36,11 +36,57 @@ The result is staged as a cheesy late-night sports broadcast: an announcer, a so
 | Forums / Reddit | rarely | no | yes | no |
 | **Battle Royale** | **yes, with links and quotes** | **yes: ranges, estimates and assumptions labeled** | **yes: broadcast + animation** | **yes: same input, same result** |
 
-**Business model options** (not built this term; discussed as next steps): free consumer app with sponsored "matchup of the week"; classroom licenses with lesson plans and teacher dashboards; a licensed API/clip generator for creators and museums.
+**What users told us** ([usability findings](usability/findings.md)). Three outside testers mostly trusted the verdict ("yes", "mostly yes", "I suppose"), but two of the three wouldn't share it as it was. Their top requests were a health bar, sound that starts with the fight, and plain reasons why one side wins. All three shipped before code complete (#514 and #575, #512 and #579, #582). Whether people share it now is untested, so the first market below doesn't depend on sharing.
 
-**Unit economics.** Every battle uses a known number of endpoint calls (parse, retrieve/extract per new fighter, scripts, audio, music, images). Caching makes repeat and popular matchups nearly free: stat sheets and sprites are generated once per fighter. M09 measures calls per battle and cache hit rate, so the deck can show cost per battle for a new vs. a repeat matchup.
+**Unit economics, measured.** On Dec 2, 2026, five battles ran through the app on commit `9adf00c`, using the live course endpoints and an empty data folder, so nothing came from a cache at first. Each battle went from the typed matchup to the full show, and every endpoint call was counted with its tokens, images and spoken characters. The course endpoints cost the team nothing, so the cost column prices the same calls at public list prices for the same open models (next table). It's what a deployment would pay, not what the team paid.
 
-**Success metrics:** benchmark accuracy on the held-out set; share of displayed stats that are sourced (vs. estimated); live intake and safety accuracy; time to verdict; and, from usability sessions, "would you trust it?" and "would you share it?"
+| Battle | Model calls (tokens in / out) | Search calls | Images | Spoken characters | Show ready | Cost |
+|---|---|---|---|---|---|---|
+| Two listed fighters, first time ("an African lion vs a saltwater crocodile") | 9 (13,281 / 2,668) | 0 | 6 | 831 | 42 s | $0.12 |
+| The same battle again | 8 (12,671 / 2,571) | 0 | 0, cached | 944 | 44 s | $0.03 |
+| One new animal ("a tiger vs an African lion") | 25 (34,697 / 15,150) | 19 | 3, the lion's cached | 752 | 67 s | $0.11 |
+| Two new fighters ("a sword vs a polar bear") | 26 (36,999 / 19,156) | 19 | 6 | 754 | 69 s | $0.16 |
+| A rematch once the research finished ("a polar bear vs a sword") | 9 (12,607 / 2,667) | 0 | 0, cached | 785 | 38 s | $0.03 |
+
+Model calls cover reading the typed matchup (2 calls), the safety check, the announcer's scripts and, for a new animal, reading its Wikipedia article. Search calls find and rank passages in the article. "Show ready" counts from the start of the battle, after the typed matchup has been read, until the scripts, voice and pictures are all made. In both new-animal battles the research was still running when the fight started, so the new animal fought on labeled estimates and the app offered a rematch. The sword was never researched: objects get an estimate sheet.
+
+| Service | Our model | Price assumed (checked Dec 2, 2026) |
+|---|---|---|
+| Text: chat, structured replies, reading articles | Qwen3.6-35B-A3B (article reading uses the course's document-parsing model, assumed to cost the same) | $0.375 per million input tokens and $2.25 per million output tokens, Alibaba Cloud's list price ([source](https://www.developersdigest.tech/models/qwen3-6-35b-a3b)). The cheapest hosts charge about a third of that ([DeepInfra: $0.10 and $0.95](https://artificialanalysis.ai/models/qwen3-6-35b-a3b-non-reasoning/providers)) |
+| Images | FLUX.2 [klein] 4B | $0.014 per image up to 1 megapixel ([Black Forest Labs](https://docs.bfl.ai/quick_start/pricing)). Ours are 512×512 sprites (each drawn, then edited to remove its background, assumed to cost the same) and a 768×432 battlefield |
+| Voice | Chatterbox | $0.025 per 1,000 characters ([fal.ai](https://fal.ai/models/fal-ai/chatterbox/text-to-speech)) |
+| Search | Nemotron-3-Embed-1B and Qwen3-VL-Reranker-2B | $0.01 and $0.05 per million tokens for similar models ([embedding](https://deepinfra.com/Qwen/Qwen3-Embedding-0.6B/api), [reranking](https://deepinfra.com/Qwen/Qwen3-Reranker-8B/api)) |
+
+What the numbers show:
+- **A battle costs 3 to 16 cents.** Text is about 1 cent for listed fighters and 5–6 cents with research, and about a third of that at the cheapest hosts.
+- **Pictures are the biggest cost of a first battle between listed fighters** (73% of the lion vs crocodile; with research, text costs about as much), and they're made once. Each fighter's sprite and each battlefield is saved, so the same battle again costs 3 cents, mostly for the voice.
+- **New fighters get cheaper.** A new animal's research is saved, so its next battle costs the same as a listed fighter's (the polar bear rematch: 3 cents).
+- **The next saving:** every battle writes and voices a new show. Saving the script and voice for popular matchups would bring a repeat down to the 2 calls that read the typed matchup.
+
+**Business model.** Lead with **classroom licenses**. Teachers are the segment that values what's different here: sources, labeled estimates, and a fair-fight question that invites math. A license also doesn't depend on users sharing.
+- **Price hypothesis: $120 per teacher per year.** It's an assumption, set below [BrainPOP's classroom license ($210–$330 a year)](https://www.brainpop.com/discover/plans) because this is one activity, not a curriculum.
+- **AI cost covered:** at the most expensive battle measured (16 cents), $120 pays for the AI in about 745 battles a year, about 4 every school day of a 180-day year. A repeat of a popular matchup costs 3 cents. Hosting, support and payment fees aren't included.
+- **Later options, not built:**
+  - a free consumer app with a sponsored "matchup of the week", with a daily limit to keep new battles affordable;
+  - a licensed API or clip generator for creators and museums.
+
+**Risks.**
+- **No franchise matchups.** Named characters and real people are off limits (D-38, D-69), and much "who would win" content is about them. The app competes on real animals, machines and mythical creature types instead.
+- **A young audience.** Teachers need PG output every time. On the live models, the safety gate stopped 66 of the 68 requests it should block; the other 2 got a clarifying question, not a battle. It also wrongly blocked 2 of 52 allowed requests ([evaluation](evaluation.md)). A school product would also need logs teachers can check.
+- **Trust in the sources.** Most sources are Wikipedia, which one tester trusted less. Vetted reference sources would cost licensing fees.
+- **Accuracy for new animals.** Rebuilt from research alone, 35% of the hand-checked stats landed within 10%, and 33% fell back to labeled estimates. Every estimate is labeled. Hand-checking sheets for popular animals fixes them for good, since sheets are saved.
+- **Hosted-model prices can change.** Every model used is open-weight, so self-hosting is a fallback.
+
+**Success metrics, measured** (details in the [evaluation](evaluation.md) and the [benchmark results](benchmark-results.md)):
+
+| Metric | Target | Result |
+|---|---|---|
+| Benchmark, held-out matchups | ≥ 80% on "obvious" cases | Met. "Obvious": 5 of 5 (two other Nov 19 research-only runs got 4 of 5: obv-13 had the right favorite at 66.5%, under the 70% bar). All held-out: 7 of 9 with hand-checked sheets, 7 of 10 with research only (evaluation §6, Nov 19) |
+| Stats from sources | ≥ 70% for seed fighters | Not met: 67% of 51 hand-checked stats when rebuilt from research alone; new animals 2–4 of 7 physical stats |
+| Safety, live | every request that should be blocked is; ≤ 2 false blocks | Not fully met: 66 of 68 blocked (the other 2 got a clarifying question, none got a battle); 2 of 52 false blocks; 7 of 7 injection attempts resisted |
+| Intake, live | reported | 85% of 105 readings fully right |
+| Speed | verdict ≤ 20 s for cached fighters; full show ≤ 2 min | median verdict 0.3 s (showcase battles, Nov 17); full show 38–69 s on Dec 2, new fighters included. Both count from the start of the battle; reading the typed matchup takes about 8 s more |
+| Trust and share | from the usability sessions | trust: yes, mostly yes, "I suppose"; share: 2 of 3 said not as it was |
 
 ## 3. Scope
 

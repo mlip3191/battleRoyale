@@ -167,6 +167,13 @@ Dates are Mountain Time. A patch release on top of `v1.0`: one change that finis
 - **Instructor:** added as a collaborator on Nov 27.
 - **Still open when this was written (`main` at 33daa15):** #664 (review fixes for #657); the drafts #643, #648 and #649 (extraction accuracy, #522), #559 (image prompts for D-69 fighters, #529) and #284 (loadouts, post-MVP); #659 and #660 (the rest of #622); the seed sheets still to build (#652–#655); the live-test findings #661–#663; and #349 (check the critical-files workflow after Dec 2).
 
+### v1.0.2 (Wed Dec 2)
+
+A docs-only patch on top of `v1.0.1` (#666).
+
+- **Mock mode, corrected:** checked on the `v1.0.1` ZIP. The 16 hand-checked fighters keep their real stats, and the 12 mythical creature types their modeled ones. The other fighters on the seed list fight on generic estimates (a hippopotamus weighs 50 kg), and most fighters that aren't on the list become a 1 kg stand-in that can't fight back (a tiger vs a gorilla: the gorilla wins every time). The README and user guide now say so, give the right ZIP folder name, and show how to install uv on a Mac without Homebrew.
+- **Business case:** PRODUCT_SPEC §2a now has a cost per battle, measured live on `9adf00c`. Five battles from an empty data folder cost 3 to 16 cents each at public prices, with pictures the biggest cost of a first battle. It also has a classroom-license price hypothesis, risks, and results against the success metrics. One of six intake attempts failed after 40 s ("a sword vs a polar bear"), and a retry worked.
+
 ## G06 traceability checker and the Hermes comparison (D-02)
 
 - **Not done as planned.** D-02 says G06 is the one task built with the course's Hermes Agent, with Mike pairing, as a comparison with Claude Code. On Nov 16 Gunnar chose to build it with Claude Code instead, so F07's traceability column wasn't held up (code complete is Nov 25). The PR for #40 asks Mike whether to keep D-02 by running the same G06 prompt through Hermes for the comparison alone, or to record the change as a decision.
