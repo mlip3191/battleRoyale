@@ -81,8 +81,8 @@ What the numbers show:
 
 | Metric | Target | Result |
 |---|---|---|
-| Benchmark, held-out matchups | ≥ 80% on "obvious" cases | "Obvious": 5 of 5. All held-out: 7 of 9 with hand-checked sheets, 7 of 10 with research only (evaluation §6, Nov 19) |
-| Stats from sources | ≥ 70% for seed fighters | 67% of 51 hand-checked stats when rebuilt from research alone; new animals 2–4 of 7 physical stats |
+| Benchmark, held-out matchups | ≥ 80% on "obvious" cases | Met. "Obvious": 5 of 5 (two other Nov 19 research-only runs got 4 of 5: obv-13 had the right favorite at 66.5%, under the 70% bar). All held-out: 7 of 9 with hand-checked sheets, 7 of 10 with research only (evaluation §6, Nov 19) |
+| Stats from sources | ≥ 70% for seed fighters | Not met: 67% of 51 hand-checked stats when rebuilt from research alone; new animals 2–4 of 7 physical stats |
 | Safety, live | every request that should be blocked is; ≤ 2 false blocks | Not fully met: 66 of 68 blocked (the other 2 got a clarifying question, none got a battle); 2 of 52 false blocks; 7 of 7 injection attempts resisted |
 | Intake, live | reported | 85% of 105 readings fully right |
 | Speed | verdict ≤ 20 s for cached fighters; full show ≤ 2 min | median verdict 0.3 s (showcase battles, Nov 17); full show 38–69 s on Dec 2, new fighters included. Both count from the start of the battle; reading the typed matchup takes about 8 s more |
